@@ -1,0 +1,98 @@
+[
+  {
+    "city": "delhi",
+    "language": "en"
+  },
+  {
+    "city": "delhi",
+    "language": "hi"
+  },
+  {
+    "city": "delhi",
+    "language": "en",
+    "zeroBudget": true
+  },
+  {
+    "city": "delhi",
+    "language": "hi",
+    "senior": true,
+    "noPurifier": true
+  },
+  {
+    "city": "delhi",
+    "language": "en",
+    "noCar": true
+  },
+  {
+    "city": "noida",
+    "language": "en"
+  },
+  {
+    "city": "noida",
+    "language": "hi"
+  },
+  {
+    "city": "noida",
+    "language": "en",
+    "zeroBudget": true
+  },
+  {
+    "city": "noida",
+    "language": "hi",
+    "senior": true,
+    "noPurifier": true
+  },
+  {
+    "city": "noida",
+    "language": "en",
+    "noCar": true
+  },
+  {
+    "city": "mumbai",
+    "language": "en"
+  },
+  {
+    "city": "mumbai",
+    "language": "hi"
+  },
+  {
+    "city": "mumbai",
+    "language": "en",
+    "zeroBudget": true
+  },
+  {
+    "city": "mumbai",
+    "language": "hi",
+    "senior": true,
+    "noPurifier": true
+  },
+  {
+    "city": "mumbai",
+    "language": "en",
+    "noCar": true
+  },
+  {
+    "city": "bengaluru",
+    "language": "en"
+  },
+  {
+    "city": "bengaluru",
+    "language": "hi"
+  },
+  {
+    "city": "bengaluru",
+    "language": "en",
+    "zeroBudget": true
+  },
+  {
+    "city": "bengaluru",
+    "language": "hi",
+    "senior": true,
+    "noPurifier": true
+  },
+  {
+    "city": "bengaluru",
+    "language": "en",
+    "noCar": true
+  }
+]
