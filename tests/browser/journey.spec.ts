@@ -45,3 +45,15 @@ test("Hindi changes the interface and keeps the AQI; offline status is announced
   await context.setOffline(true);
   await expect(page.getByText("You’re offline.", { exact: false })).toBeVisible();
 });
+
+test("plan changes hide the previous result until the new settings are submitted", async ({
+  page,
+}) => {
+  await page.goto("/plan");
+  await page.getByRole("button", { name: "Generate plan" }).click();
+  await expect(page.getByText("Demo data · deterministic plan")).toBeVisible();
+  await page.getByRole("combobox", { name: "City" }).selectOption("mumbai");
+  await expect(page.getByRole("button", { name: "Mark done" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Generate plan" }).click();
+  await expect(page.getByText("Demo data · deterministic plan")).toBeVisible();
+});

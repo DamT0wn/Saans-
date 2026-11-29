@@ -80,3 +80,16 @@ it("summarizes the current day and inclusive trailing week with signed values", 
     ),
   ).toEqual({ day: { dose: -1, emissions: 2 }, week: { dose: -2, emissions: 4 } });
 });
+
+it.each([
+  ["car", "metro"],
+  ["walk", "walk"],
+  ["bus", "bus"],
+] as const)(
+  "keeps the right baseline for the no-car option with a %s profile",
+  async (travel, expected) => {
+    const plan = await generatePlan(snapshot, { ...input, travel, noCar: true }, []);
+    expect(plan.assumptions.travelMode).toBe(expected);
+    expect(plan.snapshotSource).toBe("demo");
+  },
+);

@@ -125,6 +125,12 @@ export function PlanView({ initial }: { initial: PlanRequest }) {
     return () => window.removeEventListener("storage", listener);
   }, []);
 
+  function updateInput(settings: PlanRequest) {
+    setInput(settings);
+    setResult(null);
+    setError(false);
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -180,7 +186,7 @@ export function PlanView({ initial }: { initial: PlanRequest }) {
               <select
                 value={input.city}
                 onChange={(event) =>
-                  setInput({ ...input, city: event.target.value as PlanRequest["city"] })
+                  updateInput({ ...input, city: event.target.value as PlanRequest["city"] })
                 }
               >
                 {Object.entries(cityNames).map(([id, name]) => (
@@ -195,7 +201,7 @@ export function PlanView({ initial }: { initial: PlanRequest }) {
               <select
                 value={input.language}
                 onChange={(event) =>
-                  setInput({ ...input, language: event.target.value === "hi" ? "hi" : "en" })
+                  updateInput({ ...input, language: event.target.value === "hi" ? "hi" : "en" })
                 }
               >
                 <option value="en">English</option>
@@ -209,7 +215,7 @@ export function PlanView({ initial }: { initial: PlanRequest }) {
                 <input
                   type="checkbox"
                   checked={input[key]}
-                  onChange={(event) => setInput({ ...input, [key]: event.target.checked })}
+                  onChange={(event) => updateInput({ ...input, [key]: event.target.checked })}
                 />
                 {t.constraints[key]}
               </label>
@@ -230,6 +236,20 @@ export function PlanView({ initial }: { initial: PlanRequest }) {
         <section className="conditions" lang={result.language}>
           <h2>{result.plan.headline}</h2>
           <p className="muted">{output.mode[result.plan.mode]}</p>
+          {result.plan.snapshotSource === "demo" && result.plan.mode !== "demo" && (
+            <p className="muted">
+              {result.language === "hi"
+                ? "पूर्वानुमान के लिए उदाहरण डेटा इस्तेमाल हुआ।"
+                : "This plan uses demo forecast data."}
+            </p>
+          )}
+          {result.plan.snapshotSource === "cached" && (
+            <p className="muted">
+              {result.language === "hi"
+                ? "यह योजना सहेजे हुए पूर्वानुमान पर आधारित है।"
+                : "This plan uses the last cached forecast."}
+            </p>
+          )}
           <p>{output.note}</p>
           {result.plan.unavailable && <p>{output.empty}</p>}
           {families.map((family) => {

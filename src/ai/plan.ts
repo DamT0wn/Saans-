@@ -14,6 +14,8 @@ export async function generatePlan(
   input: PlanRequest,
   providers: Provider[] = configuredProviders(),
 ) {
+  const travel = input.travel ?? baseline.mode;
+  const travelMode = input.noCar && travel === "car" ? "metro" : travel;
   const lang = input.language === "hi" ? 1 : 0;
   const formatter = new Intl.DateTimeFormat("en-GB", {
     timeZone: snapshot.location.tz,
@@ -31,7 +33,7 @@ export async function generatePlan(
       zeroBudget: input.zeroBudget,
       scenario: {
         ...baseline,
-        mode: input.noCar ? "metro" : (input.travel ?? baseline.mode),
+        mode: travelMode,
         home: input.home ?? baseline.home,
         age: input.senior ? "senior" : (input.age ?? baseline.age),
       },
@@ -101,9 +103,10 @@ export async function generatePlan(
     headline: draft.headline,
     unavailable: choices.length === 0,
     snapshotTime: snapshot.current.time,
+    snapshotSource: snapshot.source,
     assumptions: {
       distanceKm: baseline.km,
-      travelMode: input.noCar ? "metro" : (input.travel ?? baseline.mode),
+      travelMode,
     },
     items: draft.items.flatMap((item) => {
       const choice = choices.find(({ id }) => id === item.candidateId);
