@@ -73,7 +73,7 @@ export async function generatePlan(
       })),
       knowledge: planKnowledge,
     };
-    const deadline = AbortSignal.timeout(5600);
+    const deadline = AbortSignal.timeout(7600);
     providerLoop: for (const provider of providers) {
       let repair: string | undefined;
       for (let attempt = 0; attempt < 2 && !deadline.aborted; attempt++) {
@@ -82,7 +82,7 @@ export async function generatePlan(
           raw = await provider({
             system: planSystem,
             data: JSON.stringify({ facts, repair }),
-            signal: AbortSignal.any([deadline, AbortSignal.timeout(1850)]),
+            signal: AbortSignal.any([deadline, AbortSignal.timeout(3300)]),
           });
         } catch {
           break;
