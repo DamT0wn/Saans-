@@ -6,7 +6,7 @@ Saans helps Indian households understand urban air pollution and compare routine
 
 ![Saans Today dashboard in demo mode](docs/screenshots/today.webp)
 
-Hosted demo and submission video links are pending. The local demo runs without credentials.
+[Open the live Saans app](https://saans-air-quality-psi.vercel.app). The submission video is pending. The local demo runs without credentials.
 
 ## Run locally
 
