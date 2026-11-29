@@ -16,7 +16,7 @@ const responseSchema = z.object({
 });
 
 export function gemini(model: string, key: string): Provider {
-  return async ({ system, data, signal }) => {
+  return async ({ system, data, signal, jsonSchema }) => {
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
@@ -27,7 +27,11 @@ export function gemini(model: string, key: string): Provider {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents: [{ parts: [{ text: data }] }],
-          generationConfig: { responseMimeType: "application/json", maxOutputTokens: 1800 },
+          generationConfig: {
+            responseMimeType: "application/json",
+            maxOutputTokens: 1800,
+            ...(jsonSchema ? { responseJsonSchema: jsonSchema } : {}),
+          },
         }),
       },
     );

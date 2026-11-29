@@ -5,6 +5,7 @@ export type Provider = (input: {
   system: string;
   data: string;
   signal: AbortSignal;
+  jsonSchema?: Record<string, unknown>;
 }) => Promise<string>;
 
 export function configuredProviders(): Provider[] {

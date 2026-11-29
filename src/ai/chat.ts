@@ -104,7 +104,9 @@ export async function answerChat(
   }
   if (!blocks.length) return { mode, blocks: [{ id: "scope", refs: [], text: scope(hi) }] };
   if (mode === "demo" || blocks.length < 2) return { mode, blocks };
-  const deadline = AbortSignal.timeout(5900);
+  const orderSchema = z.strictObject({ ids: z.array(z.string()).length(blocks.length) });
+  const jsonSchema = z.toJSONSchema(orderSchema);
+  const deadline = AbortSignal.timeout(6700);
   for (const provider of providers) {
     if (deadline.aborted) break;
     try {
@@ -112,11 +114,10 @@ export async function answerChat(
         system:
           "Order the supplied air quality facts by relevance. Return only JSON with ids as an array. Use every ID exactly once. Write no other text.",
         data: JSON.stringify(blocks.map(({ id, text }) => ({ id, text }))),
-        signal: AbortSignal.any([deadline, AbortSignal.timeout(2900)]),
+        jsonSchema,
+        signal: AbortSignal.any([deadline, AbortSignal.timeout(3300)]),
       });
-      const { ids } = z
-        .strictObject({ ids: z.array(z.string()).length(blocks.length) })
-        .parse(JSON.parse(raw));
+      const { ids } = orderSchema.parse(JSON.parse(raw));
       if (
         new Set(ids).size !== blocks.length ||
         ids.some((id) => !blocks.some((block) => block.id === id))
