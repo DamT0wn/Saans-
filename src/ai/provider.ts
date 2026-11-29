@@ -10,7 +10,8 @@ export type Provider = (input: {
 export function configuredProviders(): Provider[] {
   const { GEMINI_MODEL, GEMINI_API_KEY, COMPAT_PROVIDER, COMPAT_MODEL, COMPAT_API_KEY } =
     process.env;
-  const primary = GEMINI_MODEL && GEMINI_API_KEY ? gemini(GEMINI_MODEL, GEMINI_API_KEY) : undefined;
+  const geminiKey = GEMINI_API_KEY || process.env.API_KEY;
+  const primary = GEMINI_MODEL && geminiKey ? gemini(GEMINI_MODEL, geminiKey) : undefined;
   const secondary =
     COMPAT_PROVIDER && COMPAT_MODEL
       ? openaiCompat(COMPAT_PROVIDER, COMPAT_MODEL, COMPAT_API_KEY)

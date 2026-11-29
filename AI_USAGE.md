@@ -15,3 +15,5 @@ Run npm run eval for the mocked scenarios. To run npm run eval:live, supply prov
 ## Ask
 
 Saans recognizes supported topics locally on the server and uses fixed, read-only tools. The model can reorder vetted answer blocks when several tools supply relevant information. It receives the blocks and their identifiers. Raw chat questions are processed by the Saans route and are excluded from provider requests. Numbers and source links are rendered directly from the tool results.
+
+Production also accepts the existing Vercel secret named `API_KEY` when `GEMINI_API_KEY` is unset and `GEMINI_MODEL` is configured. Keep only Gemini credentials in that compatibility variable.
